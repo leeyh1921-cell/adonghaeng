@@ -65,7 +65,7 @@
   function closeOne(){ one.hidden=true; }
   function closeAll(){ closeOne(); lb.hidden=true; document.body.classList.remove('lb-open'); body.innerHTML=''; }
 
-  [].forEach.call(document.querySelectorAll('.acard'),function(b){
+  [].forEach.call(document.querySelectorAll('.acard,.ylink'),function(b){
     b.addEventListener('click',function(){ openAlbum(b.dataset.a); });
   });
   document.getElementById('lb-x').addEventListener('click',closeAll);
