@@ -60,6 +60,7 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   .home{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;font-size:.85rem;opacity:.82;margin-bottom:1.5rem}
   .home:hover{opacity:1;text-decoration:underline}
   .home svg{width:14px;height:14px}
+  .emblem{display:block;width:68px;height:68px;margin:0 0 1.1rem}
   header h1{font-size:clamp(1.9rem,4.6vw,2.9rem)}
   header .sub{margin-top:.9rem;max-width:60ch;font-size:1.02rem;opacity:.85;font-weight:300}
   .counts{display:flex;gap:1.75rem;margin-top:1.75rem;flex-wrap:wrap}

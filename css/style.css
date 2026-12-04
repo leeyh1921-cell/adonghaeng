@@ -210,7 +210,7 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   .nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav-h)}
   .logo{display:flex;align-items:center;gap:.65rem;text-decoration:none}
-  .logo .mark{width:34px;height:34px;flex:none;color:var(--green)}
+  .logo .mark{width:42px;height:42px;flex:none;display:block}
   .logo b{font-family:var(--f-display);font-size:1.16rem;font-weight:700;display:block;line-height:1.2}
   .logo small{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.16em;color:var(--ink-3);display:block}
   .menu{display:flex;align-items:center;gap:1.6rem}
@@ -500,6 +500,7 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem;font-size:.9rem}
   .foot a{color:var(--ink-2);text-decoration:none}
   .foot a:hover{color:var(--green);text-decoration:underline}
+  .foot .org .foot-mark{display:block;width:76px;height:76px;margin-bottom:.9rem}
   .foot .org b{font-family:var(--f-display);font-size:1.2rem;display:block;margin-bottom:.5rem}
   .foot .org p{color:var(--ink-2);font-size:.9rem}
   .note{margin-top:2.5rem;padding-top:1.3rem;border-top:1px solid var(--line);color:var(--ink-3);font-size:.79rem;line-height:1.75;max-width:80ch}
