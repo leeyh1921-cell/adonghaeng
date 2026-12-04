@@ -17,8 +17,8 @@
       var s=document.getElementById('set-'+key); if(!s) return;
       document.getElementById('albTitle').textContent=s.getAttribute('data-title')||'';
       var w=document.getElementById('albWhen');
-      w.textContent=s.getAttribute('data-when')||'';
-      w.className = s.getAttribute('data-unknown')==='1' ? 'when unknown' : 'when';
+      var when=s.getAttribute('data-when')||'';
+      w.textContent=when; w.className='when'; w.hidden=!when;
       document.getElementById('albNote').textContent=s.getAttribute('data-note')||'';
       abody.innerHTML='';
       abody.appendChild(s.querySelector('.grid').cloneNode(true));
