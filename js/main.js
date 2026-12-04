@@ -79,3 +79,28 @@
     else if(!one.hidden&&e.key==='ArrowRight'){ showOne(cur+1); }
   });
 })();
+
+  /* 영상: 누르면 이 화면에서 바로 재생 */
+  (function(){
+    var vb=document.getElementById('vb'); if(!vb) return;
+    var fr=document.getElementById('vbF'), ti=document.getElementById('vbTitle'),
+        go=document.getElementById('vbLink'), x=document.getElementById('vbX');
+    function open(id,title,href){
+      fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1';
+      ti.textContent=title||'';
+      go.href=href||('https://www.youtube.com/watch?v='+id);
+      vb.hidden=false; document.body.classList.add('vb-lock'); x.focus();
+    }
+    function close(){ vb.hidden=true; fr.src=''; document.body.classList.remove('vb-lock'); }
+    [].forEach.call(document.querySelectorAll('[data-v]'),function(a){
+      a.addEventListener('click',function(e){
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;   /* 새 탭으로 열기는 그대로 */
+        e.preventDefault();
+        var s=a.querySelector('strong');
+        open(a.getAttribute('data-v'), s?s.textContent.trim():'', a.getAttribute('href'));
+      });
+    });
+    x.addEventListener('click',close);
+    vb.addEventListener('click',function(e){ if(e.target===vb) close(); });
+    document.addEventListener('keydown',function(e){ if(!vb.hidden && e.key==='Escape'){ e.stopPropagation(); close(); } },true);
+  })();
