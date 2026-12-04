@@ -336,6 +336,14 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   .yr ul li::before{content:"";position:absolute;left:0;top:.95em;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
   .yr ul li b{color:var(--ink);font-weight:600}
   .yr ul li.mark::before{background:var(--cinnabar)}
+  .yr ul li .ylink{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;
+    font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;
+    border-bottom:1px solid var(--line-2);transition:color .15s,border-color .15s}
+  .yr ul li .ylink:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  .yr ul li .ylink:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px;border-radius:1px}
+  .yr ul li .n{margin-left:.4rem;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.04em;
+    color:var(--ocher);white-space:nowrap}
+  @media (hover:none){.yr ul li .ylink{border-bottom-color:var(--cinnabar)}}
   .yr-note{padding:1.1rem .3rem 0;font-size:.84rem;color:var(--ink-3)}
 
   /* ══ 수상 ══ */
