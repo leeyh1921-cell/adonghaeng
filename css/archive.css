@@ -123,6 +123,14 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   .film:hover{border-color:var(--green-2);transform:translateY(-2px)}
   .film .meta{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;color:var(--ink-3);display:flex;justify-content:space-between;gap:.5rem}
   .film strong{font-weight:600;font-size:.95rem;line-height:1.45}
+  .film .vthumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--green-d);
+    margin:-1rem -1.1rem .75rem;border-bottom:1px solid var(--line)}
+  .film .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .film:hover .vthumb img{transform:scale(1.04)}
+  .film .vthumb .play{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;
+    color:#fff;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));transition:transform .2s}
+  .film:hover .vthumb .play{transform:scale(1.1)}
+  .film--go{align-self:start}
 
   /* 확대 보기 */
   #lb{position:fixed;inset:0;z-index:60;background:rgba(12,18,15,.94);display:none;
@@ -138,6 +146,23 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   #lb .next{right:1.25rem;top:50%;transform:translateY(-50%)}
   #lb svg{width:18px;height:18px}
   @media (max-width:560px){#lb .prev{left:.5rem}#lb .next{right:.5rem}}
+
+  /* 영상 재생창 */
+  #vb{position:fixed;inset:0;z-index:70;background:rgba(12,18,15,.95);display:grid;place-items:center;padding:1.25rem}
+  #vb[hidden]{display:none}
+  .vb-box{width:min(100%,1040px)}
+  .vb-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.7rem}
+  .vb-bar strong{color:#EAE6DA;font-family:var(--f-display);font-size:1.05rem;font-weight:600;line-height:1.4}
+  .vb-bar button{background:none;border:1px solid rgba(234,230,218,.4);color:#EAE6DA;width:40px;height:40px;
+    border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
+  .vb-bar button:hover{background:rgba(234,230,218,.14)}
+  .vb-bar svg{width:17px;height:17px}
+  .vb-frame{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 20px 60px -20px rgba(0,0,0,.7)}
+  .vb-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vb-go{display:inline-block;margin-top:.8rem;color:#DCC07C;font-size:.84rem;text-decoration:none}
+  .vb-go:hover{text-decoration:underline}
+  body.vb-lock{overflow:hidden}
+  @media (max-width:560px){.vb-bar strong{font-size:.95rem}}
 
   footer{border-top:1px solid var(--line-2);background:var(--surface-2);padding-block:2.25rem 2.75rem}
   footer p{color:var(--ink-3);font-size:.84rem;line-height:1.75;max-width:70ch}
