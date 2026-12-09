@@ -19,6 +19,7 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
     --ink:#1B2721; --ink-2:#4C5A53; --ink-3:#7C887F;
     --line:#E2DCCC; --line-2:#CAC2AF;
     --green:#2F5647; --green-d:#20392E; --green-2:#487964; --green-pale:#E6EEE8;
+    --green-d-rgb:32,57,46;
     --cinnabar:#BF5028; --cinnabar-pale:#F6E5DC; --ocher:#B08B36; --ocher-pale:#F3E9D2;
     --on-green:#F7F3E8;
     --f-display:"Gowun Batang","Nanum Myeongjo",serif;
@@ -167,6 +168,7 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
       --ink:#EAE6DA; --ink-2:#B2BCB4; --ink-3:#7D8A81;
       --line:#2A3630; --line-2:#3B4941;
       --green:#8FBCA6; --green-d:#0D1411; --green-2:#6E9C87; --green-pale:#1C2923;
+      --green-d-rgb:13,20,17;
       --cinnabar:#E4805A; --cinnabar-pale:#2B1E18; --ocher:#D6AC5B; --ocher-pale:#2A2418;
       --on-green:#EAE6DA;
     }
@@ -176,6 +178,7 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
     --ink:#EAE6DA; --ink-2:#B2BCB4; --ink-3:#7D8A81;
     --line:#2A3630; --line-2:#3B4941;
     --green:#8FBCA6; --green-d:#0D1411; --green-2:#6E9C87; --green-pale:#1C2923;
+    --green-d-rgb:13,20,17;
     --cinnabar:#E4805A; --cinnabar-pale:#2B1E18; --ocher:#D6AC5B; --ocher-pale:#2A2418;
     --on-green:#EAE6DA;
   }
@@ -231,14 +234,19 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   .hero .photo{position:absolute;inset:0;background-image:var(--hero-photo);background-size:cover;background-position:50% 34%;z-index:-2}
   .hero .scrim{position:absolute;inset:0;z-index:-1;
     background:linear-gradient(100deg, rgba(20,42,33,.94) 0%, rgba(20,42,33,.86) 34%, rgba(20,42,33,.52) 62%, rgba(20,42,33,.34) 100%);}
+  /* 휴대폰: 사진을 띠로 위에 펴 보이고, 글은 그 아래 단색 바탕에 둡니다 */
   @media (max-width:900px){
-    .hero .scrim{background:linear-gradient(180deg, rgba(20,42,33,.72) 0%, rgba(20,42,33,.9) 46%, rgba(20,42,33,.96) 100%)}
-    .hero .photo{background-position:50% 26%}
+    .hero{--band:clamp(180px,50vw,330px)}
+    .hero .photo{inset:0 0 auto 0;height:var(--band);background-position:50% 50%}
+    .hero .lattice{inset:0 0 auto 0;height:var(--band);opacity:.05}
+    .hero .scrim{inset:0 0 auto 0;height:var(--band);
+      background:linear-gradient(180deg, rgba(var(--green-d-rgb),.40) 0%, rgba(var(--green-d-rgb),.10) 30%,
+        rgba(var(--green-d-rgb),.10) 56%, rgba(var(--green-d-rgb),.74) 88%, rgb(var(--green-d-rgb)) 100%)}
   }
   .hero .lattice{position:absolute;inset:0;opacity:.07;color:#F7F3E8;z-index:-1}
   .hero .wrap{position:relative;padding-block:clamp(3.5rem,7vw,6rem) clamp(5.5rem,10vw,8rem);
     display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(2rem,5vw,4rem);align-items:end}
-  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:clamp(9rem,32vw,14rem)}}
+  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:calc(var(--band) + 1.8rem)}}
   .hero .kicker{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-bottom:1.1rem}
   .photo-cap{align-self:end;justify-self:end;text-align:right;font-size:.82rem;line-height:1.6;
     color:rgba(247,243,232,.9);border-right:2px solid var(--ocher);padding-right:.85rem;max-width:22ch}
