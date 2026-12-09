@@ -294,6 +294,11 @@ img.plate--photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   .greet-msg{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--ink)}
   .greet-msg p:first-child{font-family:var(--f-display);font-size:1.1rem}
   .sign--sig{justify-content:flex-end;border-top:0;padding-top:0;margin-top:1rem}
+  .sign--sig{align-items:center;gap:clamp(.8rem,2vw,1.15rem);margin-top:1.4rem}
+  .sig-face{width:clamp(74px,11vw,96px);height:clamp(74px,11vw,96px);flex:none;
+    border-radius:50%;object-fit:cover;object-position:50% 18%;
+    box-shadow:0 0 0 1px var(--line), 0 6px 16px rgba(20,42,33,.12)}
+  :root:not([data-theme="light"]) .sig-face{box-shadow:0 0 0 1px var(--line-2), 0 6px 16px rgba(0,0,0,.4)}
 
   .biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
   @media (max-width:940px){.biz{grid-template-columns:repeat(2,minmax(0,1fr))}}
